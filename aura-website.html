@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura — Digital Excellence & Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --aura1: #00f5d4;
+    --aura2: #7b2ff7;
+    --aura3: #f72585;
+    --aura4: #4cc9f0;
+    --dark: #07070f;
+    --dark2: #0d0d1a;
+    --dark3: #12122a;
+    --glass: rgba(255,255,255,0.04);
+    --glassborder: rgba(255,255,255,0.09);
+    --text: #e8e8f5;
+    --muted: #8888aa;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--aura1);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 40px; height: 40px;
+    border: 1.5px solid rgba(0,245,212,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: all 0.15s ease;
+  }
+
+  /* BACKGROUND AURORA */
+  .aurora-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .aurora-bg::before {
+    content: '';
+    position: absolute;
+    width: 900px; height: 900px;
+    background: radial-gradient(circle, rgba(123,47,247,0.18) 0%, transparent 70%);
+    top: -200px; left: -200px;
+    animation: drift1 18s ease-in-out infinite alternate;
+  }
+  .aurora-bg::after {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,245,212,0.13) 0%, transparent 70%);
+    bottom: -100px; right: -100px;
+    animation: drift2 22s ease-in-out infinite alternate;
+  }
+  .aurora-mid {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(247,37,133,0.10) 0%, transparent 70%);
+    top: 40%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: drift3 25s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(80px,60px) scale(1.15); } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-60px,-80px) scale(1.2); } }
+  @keyframes drift3 { from { transform: translate(-50%,-50%) scale(1); } to { transform: translate(-40%,-60%) scale(1.3); } }
+
+  /* NOISE TEXTURE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.5;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    backdrop-filter: blur(20px);
+    background: rgba(7,7,15,0.7);
+    border-bottom: 1px solid var(--glassborder);
+    transition: all 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.15em;
+    background: linear-gradient(135deg, var(--aura1), var(--aura2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .nav-logo span { color: var(--aura3); -webkit-text-fill-color: var(--aura3); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--aura1); }
+  .nav-cta {
+    background: linear-gradient(135deg, var(--aura1), var(--aura4));
+    color: #07070f !important;
+    padding: 10px 22px;
+    border-radius: 40px;
+    font-weight: 700 !important;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.1em;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    overflow: hidden;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(0,245,212,0.3);
+    border-radius: 40px;
+    padding: 7px 18px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--aura1);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--aura1);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 14vw, 12rem);
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title .line1 {
+    display: block;
+    background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--aura1), var(--aura4), var(--aura2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.8;
+    margin: 24px auto 42px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--aura2), var(--aura3));
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(123,47,247,0.4);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px rgba(123,47,247,0.6);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid var(--glassborder);
+    color: var(--text);
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    backdrop-filter: blur(10px);
+    background: var(--glass);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--aura1);
+    color: var(--aura1);
+    background: rgba(0,245,212,0.05);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--aura1), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* STATS */
+  .stats-strip {
+    position: relative;
+    z-index: 2;
+    padding: 40px 60px;
+    border-top: 1px solid var(--glassborder);
+    border-bottom: 1px solid var(--glassborder);
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    flex-wrap: wrap;
+    background: rgba(13,13,26,0.6);
+    backdrop-filter: blur(10px);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.2rem;
+    letter-spacing: 0.05em;
+    background: linear-gradient(135deg, var(--aura1), var(--aura4));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 2;
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 70px;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aura1);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .section-title span {
+    background: linear-gradient(135deg, var(--aura1), var(--aura4));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 16px auto 0;
+  }
+
+  /* SERVICES */
+  #services {
+    padding: 120px 60px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .service-card {
+    border: 1px solid var(--glassborder);
+    border-radius: 20px;
+    padding: 40px 36px;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    transition: all 0.35s cubic-bezier(0.23,1,0.32,1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,245,212,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .service-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0,245,212,0.25);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(0,245,212,0.06);
+  }
+  .service-card:hover::before { opacity: 1; }
+  .service-card.accent2:hover { border-color: rgba(123,47,247,0.35); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(123,47,247,0.08); }
+  .service-card.accent3:hover { border-color: rgba(247,37,133,0.35); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(247,37,133,0.08); }
+  .service-card.accent4:hover { border-color: rgba(76,201,240,0.35); }
+
+  .card-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+  }
+  .icon-teal { background: rgba(0,245,212,0.12); }
+  .icon-purple { background: rgba(123,47,247,0.12); }
+  .icon-pink { background: rgba(247,37,133,0.12); }
+  .icon-blue { background: rgba(76,201,240,0.12); }
+  .icon-orange { background: rgba(255,159,28,0.12); }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .card-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+    margin-bottom: 24px;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--glassborder);
+    color: var(--muted);
+    background: rgba(255,255,255,0.03);
+    transition: all 0.2s;
+  }
+  .tag-teal { border-color: rgba(0,245,212,0.25); color: var(--aura1); background: rgba(0,245,212,0.06); }
+  .tag-purple { border-color: rgba(123,47,247,0.25); color: #b57bff; background: rgba(123,47,247,0.06); }
+  .tag-pink { border-color: rgba(247,37,133,0.25); color: #ff7baf; background: rgba(247,37,133,0.06); }
+  .tag-blue { border-color: rgba(76,201,240,0.25); color: var(--aura4); background: rgba(76,201,240,0.06); }
+
+  /* TUTORING */
+  #tutoring {
+    padding: 120px 60px;
+    background: linear-gradient(180deg, transparent, rgba(13,13,26,0.8), transparent);
+  }
+  .tutor-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .tutor-left { position: sticky; top: 120px; }
+  .tutor-big-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    margin-bottom: 30px;
+  }
+  .tutor-big-text .t1 { color: #fff; display: block; }
+  .tutor-big-text .t2 {
+    background: linear-gradient(135deg, var(--aura3), var(--aura2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+  .tutor-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.85;
+    margin-bottom: 32px;
+  }
+  .tutor-boards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .board-chip {
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .bc1 { background: rgba(0,245,212,0.12); color: var(--aura1); border: 1px solid rgba(0,245,212,0.2); }
+  .bc2 { background: rgba(123,47,247,0.12); color: #b57bff; border: 1px solid rgba(123,47,247,0.2); }
+  .bc3 { background: rgba(247,37,133,0.12); color: #ff7baf; border: 1px solid rgba(247,37,133,0.2); }
+  .bc4 { background: rgba(76,201,240,0.12); color: var(--aura4); border: 1px solid rgba(76,201,240,0.2); }
+  .bc5 { background: rgba(255,159,28,0.12); color: #ffcc70; border: 1px solid rgba(255,159,28,0.2); }
+
+  .tutor-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .tutor-accordion {
+    border: 1px solid var(--glassborder);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    transition: all 0.3s;
+  }
+  .tutor-accordion:hover {
+    border-color: rgba(0,245,212,0.2);
+  }
+  .acc-header {
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+  }
+  .acc-title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .acc-icon { font-size: 1.3rem; }
+  .acc-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .acc-arrow {
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: transform 0.3s;
+  }
+  .tutor-accordion.open .acc-arrow { transform: rotate(180deg); }
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.23,1,0.32,1);
+  }
+  .tutor-accordion.open .acc-body { max-height: 400px; }
+  .acc-content {
+    padding: 0 28px 28px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  .subject-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glassborder);
+    color: var(--text);
+  }
+
+  /* SKILL DEVELOPMENT */
+  #skills-dev {
+    padding: 120px 60px;
+  }
+  .skills-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .skills-tabs {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 50px;
+  }
+  .skills-tab {
+    padding: 10px 24px;
+    border-radius: 40px;
+    border: 1.5px solid var(--glassborder);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .skills-tab:hover, .skills-tab.active {
+    border-color: var(--aura1);
+    color: var(--aura1);
+    background: rgba(0,245,212,0.06);
+  }
+  .skills-panel { display: none; }
+  .skills-panel.active { display: block; }
+  .skills-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .skill-chip {
+    border: 1px solid var(--glassborder);
+    border-radius: 14px;
+    padding: 22px 20px;
+    background: var(--glass);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .skill-chip:hover {
+    border-color: rgba(0,245,212,0.25);
+    background: rgba(0,245,212,0.04);
+    transform: translateY(-3px);
+  }
+  .skill-chip .sk-icon {
+    font-size: 1.6rem;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    flex-shrink: 0;
+  }
+  .skill-chip .sk-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+  }
+  .skill-chip .sk-level {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* PROCESS */
+  #process {
+    padding: 120px 60px;
+    background: linear-gradient(180deg, transparent, rgba(13,13,26,0.8), transparent);
+  }
+  .process-steps {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    left: 35px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--aura1), var(--aura2), transparent);
+  }
+  .process-step {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin-bottom: 60px;
+    padding-left: 10px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s ease;
+  }
+  .process-step.visible {
+    opacity: 1;
+    transform: none;
+  }
+  .step-num {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--dark2);
+    border: 2px solid var(--aura1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: var(--aura1);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 20px rgba(0,245,212,0.2);
+  }
+  .step-content { padding-top: 8px; }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+  .step-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  /* TESTIMONIALS */
+  #testimonials {
+    padding: 120px 60px;
+  }
+  .testimonials-track {
+    display: flex;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .testi-card {
+    border: 1px solid var(--glassborder);
+    border-radius: 20px;
+    padding: 36px;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    max-width: 360px;
+    flex: 1 1 300px;
+    transition: all 0.3s;
+  }
+  .testi-card:hover {
+    border-color: rgba(0,245,212,0.2);
+    transform: translateY(-5px);
+  }
+  .testi-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+    color: #ffcc70;
+    font-size: 1.1rem;
+  }
+  .testi-text {
+    font-size: 0.92rem;
+    line-height: 1.85;
+    color: #c8c8e0;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .testi-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .av1 { background: linear-gradient(135deg, var(--aura1), var(--aura4)); color: #07070f; }
+  .av2 { background: linear-gradient(135deg, var(--aura2), var(--aura3)); color: #fff; }
+  .av3 { background: linear-gradient(135deg, var(--aura3), #ff9f1c); color: #fff; }
+  .testi-name { font-weight: 600; font-size: 0.9rem; }
+  .testi-role { font-size: 0.78rem; color: var(--muted); }
+
+  /* CONTACT */
+  #contact {
+    padding: 120px 60px;
+    background: linear-gradient(180deg, transparent, rgba(13,13,26,0.9));
+  }
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .contact-left .big-cta {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+    margin-bottom: 24px;
+  }
+  .cta-white { color: #fff; display: block; }
+  .cta-grad {
+    background: linear-gradient(135deg, var(--aura1), var(--aura4));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+  }
+  .contact-left p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  .contact-info-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 1px solid var(--glassborder);
+    border-radius: 14px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    transition: all 0.25s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .contact-item:hover {
+    border-color: rgba(0,245,212,0.3);
+    background: rgba(0,245,212,0.04);
+    transform: translateX(6px);
+  }
+  .ci-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: rgba(0,245,212,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .ci-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .ci-value { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+
+  .contact-right form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .form-group label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--glass);
+    border: 1px solid var(--glassborder);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+    appearance: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: rgba(0,245,212,0.4);
+    background: rgba(0,245,212,0.04);
+    box-shadow: 0 0 0 3px rgba(0,245,212,0.08);
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: #1a1a2e; }
+  .form-submit {
+    background: linear-gradient(135deg, var(--aura1), var(--aura4));
+    color: #07070f;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,245,212,0.35);
+  }
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(0,245,212,0.08);
+    border: 1px solid rgba(0,245,212,0.25);
+    color: var(--aura1);
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid var(--glassborder);
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: rgba(7,7,15,0.8);
+    backdrop-filter: blur(20px);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.15em;
+    background: linear-gradient(135deg, var(--aura1), var(--aura2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--aura1); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.65s cubic-bezier(0.23,1,0.32,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* FLOATING SHAPES */
+  .float-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(1px);
+    pointer-events: none;
+    animation: floatShape 8s ease-in-out infinite;
+  }
+  @keyframes floatShape {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+
+  /* HAMBURGER */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px;
+  }
+  .hamburger span {
+    width: 26px; height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    #services { padding: 80px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    #tutoring { padding: 80px 24px; }
+    .tutor-grid { grid-template-columns: 1fr; }
+    .tutor-left { position: static; }
+    #skills-dev { padding: 80px 24px; }
+    #process { padding: 80px 24px; }
+    .process-steps::before { display: none; }
+    #testimonials { padding: 80px 24px; }
+    #contact { padding: 80px 24px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 50px; }
+    .form-row { grid-template-columns: 1fr; }
+    .stats-strip { gap: 40px; padding: 30px 24px; }
+    footer { padding: 30px 24px; flex-direction: column; text-align: center; }
+  }
+
+  /* GLOWING DIVIDER */
+  .glow-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--aura1), var(--aura2), var(--aura3), transparent);
+    opacity: 0.4;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    padding: 30px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--glassborder);
+    border-bottom: 1px solid var(--glassborder);
+    position: relative;
+    z-index: 2;
+    background: rgba(13,13,26,0.4);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+  .marquee-dot { width: 6px; height: 6px; background: var(--aura1); border-radius: 50%; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- AURORA BG -->
+<div class="aurora-bg"><div class="aurora-mid"></div></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">AURA<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#tutoring">Tutoring</a></li>
+    <li><a href="#skills-dev">Skill Dev</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Chennai-Based Digital Agency</div>
+  <h1 class="hero-title">
+    <span class="line1">ELEVATE YOUR</span>
+    <span class="line2">DIGITAL AURA</span>
+  </h1>
+  <p class="hero-sub">We craft exceptional digital experiences, shape futures through education, and build skills that last a lifetime.</p>
+  <div class="hero-buttons">
+    <a href="#services" class="btn-primary">✦ Explore Services</a>
+    <a href="#contact" class="btn-secondary">↗ Contact Us</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Students Taught</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">50+</div>
+    <div class="stat-label">Projects Delivered</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6+</div>
+    <div class="stat-label">Syllabus Covered</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Skill Programs</div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>WEB DEVELOPMENT</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>APP DEVELOPMENT</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>VIDEO EDITING</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>DIGITAL MARKETING</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>PHOTO SHOOT</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ONLINE TUTORING</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>SKILL DEVELOPMENT</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>FULL STACK DEV</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>WEB DEVELOPMENT</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>APP DEVELOPMENT</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>VIDEO EDITING</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>DIGITAL MARKETING</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>PHOTO SHOOT</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ONLINE TUTORING</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>SKILL DEVELOPMENT</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>FULL STACK DEV</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">✦ What We Do</div>
+    <h2 class="section-title">Our Core <span>Services</span></h2>
+    <p class="section-desc">From stunning digital products to powerful visual storytelling — we cover the full spectrum of your digital needs.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- Web Dev -->
+    <div class="service-card reveal">
+      <div class="card-icon icon-teal">🌐</div>
+      <h3 class="card-title">Web Development</h3>
+      <p class="card-desc">We build high-performance, visually stunning websites tailored to your brand. From elegant landing pages to complex web applications, our code is clean, responsive, and scalable. We focus on SEO-optimized structure, blazing-fast load times, and seamless user experiences that convert visitors into customers.</p>
+      <div class="card-tags">
+        <span class="tag tag-teal">React / Next.js</span>
+        <span class="tag tag-teal">HTML / CSS / JS</span>
+        <span class="tag tag-teal">WordPress</span>
+        <span class="tag tag-teal">E-Commerce</span>
+        <span class="tag tag-teal">SEO Optimized</span>
+      </div>
+    </div>
+
+    <!-- App Dev -->
+    <div class="service-card accent2 reveal">
+      <div class="card-icon icon-purple">📱</div>
+      <h3 class="card-title">Application Development</h3>
+      <p class="card-desc">Turn your ideas into powerful mobile and desktop applications. We develop cross-platform and native apps that deliver exceptional user experiences. Whether it's an iOS app, Android app, or a progressive web app — we engineer solutions that scale with your business and delight your users.</p>
+      <div class="card-tags">
+        <span class="tag tag-purple">Android</span>
+        <span class="tag tag-purple">iOS</span>
+        <span class="tag tag-purple">React Native</span>
+        <span class="tag tag-purple">Flutter</span>
+        <span class="tag tag-purple">PWA</span>
+      </div>
+    </div>
+
+    <!-- Video Editing -->
+    <div class="service-card accent3 reveal">
+      <div class="card-icon icon-pink">🎬</div>
+      <h3 class="card-title">Video Editing</h3>
+      <p class="card-desc">We transform raw footage into compelling visual stories. Our video editors craft content that captures attention and drives engagement — from YouTube videos and Instagram reels to corporate explainers, event highlights, and promotional campaigns. Color grading, motion graphics, sound design — we do it all.</p>
+      <div class="card-tags">
+        <span class="tag tag-pink">YouTube Content</span>
+        <span class="tag tag-pink">Reels & Shorts</span>
+        <span class="tag tag-pink">Motion Graphics</span>
+        <span class="tag tag-pink">Color Grading</span>
+        <span class="tag tag-pink">Corporate Videos</span>
+      </div>
+    </div>
+
+    <!-- Digital Marketing -->
+    <div class="service-card accent4 reveal">
+      <div class="card-icon icon-blue">📈</div>
+      <h3 class="card-title">Digital Marketing</h3>
+      <p class="card-desc">We grow your brand's digital presence with data-driven strategies. From social media management and paid ad campaigns to SEO, email marketing, and content strategy — we position your business where your audience is. Watch your reach, engagement, and revenue grow consistently with Aura's marketing expertise.</p>
+      <div class="card-tags">
+        <span class="tag tag-blue">Social Media</span>
+        <span class="tag tag-blue">Google Ads</span>
+        <span class="tag tag-blue">SEO / SEM</span>
+        <span class="tag tag-blue">Email Marketing</span>
+        <span class="tag tag-blue">Content Strategy</span>
+      </div>
+    </div>
+
+    <!-- Photo Shoot -->
+    <div class="service-card reveal" style="grid-column: span 2;">
+      <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 280px;">
+          <div class="card-icon icon-orange">📸</div>
+          <h3 class="card-title">Professional Photo Shoot</h3>
+          <p class="card-desc">First impressions matter. Our professional photography services create powerful visual identities for brands, products, and individuals. We handle everything from product photography and corporate headshots to lifestyle shoots and event coverage. Every image is crafted with purpose, precision, and creative vision to make your brand unforgettable.</p>
+        </div>
+        <div style="flex: 1; min-width: 280px;">
+          <div style="background: rgba(255,159,28,0.06); border: 1px solid rgba(255,159,28,0.15); border-radius: 16px; padding: 28px;">
+            <div style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:16px;color:#ffcc70;">What's Included</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <div style="color:var(--muted);font-size:0.85rem;display:flex;gap:8px;align-items:center;"><span style="color:#ffcc70">✓</span> Product Photography</div>
+              <div style="color:var(--muted);font-size:0.85rem;display:flex;gap:8px;align-items:center;"><span style="color:#ffcc70">✓</span> Corporate Portraits</div>
+              <div style="color:var(--muted);font-size:0.85rem;display:flex;gap:8px;align-items:center;"><span style="color:#ffcc70">✓</span> Event Coverage</div>
+              <div style="color:var(--muted);font-size:0.85rem;display:flex;gap:8px;align-items:center;"><span style="color:#ffcc70">✓</span> Lifestyle Shoots</div>
+              <div style="color:var(--muted);font-size:0.85rem;display:flex;gap:8px;align-items:center;"><span style="color:#ffcc70">✓</span> Social Media Content</div>
+              <div style="color:var(--muted);font-size:0.85rem;display:flex;gap:8px;align-items:center;"><span style="color:#ffcc70">✓</span> Post-Production</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-tags" style="margin-top:24px;">
+        <span class="tag" style="border-color:rgba(255,159,28,0.25);color:#ffcc70;background:rgba(255,159,28,0.06);">Brand Photography</span>
+        <span class="tag" style="border-color:rgba(255,159,28,0.25);color:#ffcc70;background:rgba(255,159,28,0.06);">E-Commerce Shoots</span>
+        <span class="tag" style="border-color:rgba(255,159,28,0.25);color:#ffcc70;background:rgba(255,159,28,0.06);">Photo Retouching</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- TUTORING -->
+<section id="tutoring">
+  <div class="tutor-grid">
+    <div class="tutor-left reveal">
+      <div class="section-tag">✦ Education</div>
+      <div class="tutor-big-text">
+        <span class="t1">ONLINE</span>
+        <span class="t2">TUTORING</span>
+      </div>
+      <p class="tutor-desc">Expert-led online tutoring for students from Class 1 to Class 12, covering all subjects across every major syllabus. Our personalized approach ensures every student grasps concepts deeply, not just for exams, but for life. Interactive sessions, doubt clearing, and progress tracking included.</p>
+      <div style="margin-bottom:16px;font-size:0.78rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">Supported Syllabi</div>
+      <div class="tutor-boards">
+        <span class="board-chip bc1">CBSE</span>
+        <span class="board-chip bc2">IGCSE</span>
+        <span class="board-chip bc3">Tamil Nadu State Board</span>
+        <span class="board-chip bc4">ICSE</span>
+        <span class="board-chip bc5">Matriculation</span>
+        <span class="board-chip bc1">IB</span>
+        <span class="board-chip bc2">Cambridge</span>
+        <span class="board-chip bc3">All State Boards</span>
+      </div>
+      <a href="#contact" class="btn-primary" style="display:inline-flex;margin-top:10px;">📚 Enroll Now</a>
+    </div>
+
+    <div class="tutor-right">
+
+      <div class="tutor-accordion open">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title-row">
+            <span class="acc-icon">🔬</span>
+            <span class="acc-name">Science & Mathematics</span>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            From foundational concepts to advanced board exam preparation, our science and maths tutors make complex topics click. We focus on conceptual understanding, problem-solving strategies, and exam technique.
+            <div class="subject-pills">
+              <span class="pill">Mathematics</span><span class="pill">Physics</span><span class="pill">Chemistry</span><span class="pill">Biology</span><span class="pill">Computer Science</span><span class="pill">Statistics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutor-accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title-row">
+            <span class="acc-icon">📖</span>
+            <span class="acc-name">Languages & Humanities</span>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            Build strong language foundations and develop critical thinking with our humanities tutors. We cover reading comprehension, essay writing, grammar, and literature analysis across grades 1–12.
+            <div class="subject-pills">
+              <span class="pill">English</span><span class="pill">Tamil</span><span class="pill">Hindi</span><span class="pill">History</span><span class="pill">Civics</span><span class="pill">Geography</span><span class="pill">Economics</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutor-accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title-row">
+            <span class="acc-icon">🎓</span>
+            <span class="acc-name">Competitive Exam Prep</span>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            We prepare students for competitive exams with focused coaching, mock tests, and personalized feedback. Our approach covers both core knowledge and smart exam strategies.
+            <div class="subject-pills">
+              <span class="pill">NEET Foundation</span><span class="pill">JEE Foundation</span><span class="pill">Olympiads</span><span class="pill">NTSE</span><span class="pill">Board Exams</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutor-accordion">
+        <div class="acc-header" onclick="toggleAcc(this)">
+          <div class="acc-title-row">
+            <span class="acc-icon">🧒</span>
+            <span class="acc-name">Primary Classes (1–5)</span>
+          </div>
+          <span class="acc-arrow">▼</span>
+        </div>
+        <div class="acc-body">
+          <div class="acc-content">
+            For young learners, we make education fun and engaging. Activity-based learning, interactive visuals, and patience-first teaching ensures every child builds confidence and loves to learn.
+            <div class="subject-pills">
+              <span class="pill">All Core Subjects</span><span class="pill">EVS</span><span class="pill">Basic Maths</span><span class="pill">Reading & Writing</span><span class="pill">GK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- SKILL DEVELOPMENT -->
+<section id="skills-dev">
+  <div class="section-header reveal">
+    <div class="section-tag">✦ Skill Development</div>
+    <h2 class="section-title">Learn. <span>Build. Grow.</span></h2>
+    <p class="section-desc">Industry-relevant skill development programs for students and professionals. From programming to digital marketing — master the skills that the world demands.</p>
+  </div>
+
+  <div class="skills-layout">
+    <div class="skills-tabs">
+      <button class="skills-tab active" onclick="switchTab('programming', this)">Programming Languages</button>
+      <button class="skills-tab" onclick="switchTab('fullstack', this)">Full Stack Dev</button>
+      <button class="skills-tab" onclick="switchTab('dmarketing', this)">Digital Marketing</button>
+      <button class="skills-tab" onclick="switchTab('videosk', this)">Video Editing</button>
+    </div>
+
+    <div class="skills-panel active" id="panel-programming">
+      <div style="max-width:800px;margin:0 auto 36px;text-align:center;color:var(--muted);font-size:0.92rem;line-height:1.8;">Master the language of the future. Our programming courses take you from zero to proficient with project-based learning, real-world assignments, and mentor-guided sessions. Suitable for beginners to intermediate learners.</div>
+      <div class="skills-cards">
+        <div class="skill-chip"><div class="sk-icon">☕</div><div><div class="sk-name">Java</div><div class="sk-level">Beginner → Advanced</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🐍</div><div><div class="sk-name">Python</div><div class="sk-level">Beginner → Advanced</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🌐</div><div><div class="sk-name">HTML & CSS</div><div class="sk-level">Foundation → Pro</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">⚡</div><div><div class="sk-name">JavaScript</div><div class="sk-level">Core + ES6+</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">⚙️</div><div><div class="sk-name">C Language</div><div class="sk-level">Fundamentals</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🔧</div><div><div class="sk-name">C++</div><div class="sk-level">OOP & DSA</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🐘</div><div><div class="sk-name">PHP</div><div class="sk-level">Web Backend</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🔴</div><div><div class="sk-name">Ruby</div><div class="sk-level">Intro Course</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🗄️</div><div><div class="sk-name">SQL</div><div class="sk-level">Database Basics</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">📊</div><div><div class="sk-name">R Language</div><div class="sk-level">Data & Statistics</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🦀</div><div><div class="sk-name">More Languages</div><div class="sk-level">On Request</div></div></div>
+      </div>
+    </div>
+
+    <div class="skills-panel" id="panel-fullstack">
+      <div style="max-width:800px;margin:0 auto 36px;text-align:center;color:var(--muted);font-size:0.92rem;line-height:1.8;">Our Full Stack Development program is a comprehensive end-to-end curriculum. You'll build real-world projects and master both frontend and backend technologies, databases, deployment, and everything in between.</div>
+      <div class="skills-cards">
+        <div class="skill-chip"><div class="sk-icon">⚛️</div><div><div class="sk-name">React.js</div><div class="sk-level">Frontend Framework</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🟩</div><div><div class="sk-name">Node.js</div><div class="sk-level">Backend Runtime</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🚀</div><div><div class="sk-name">Express.js</div><div class="sk-level">API Development</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🍃</div><div><div class="sk-name">MongoDB</div><div class="sk-level">NoSQL Database</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🐬</div><div><div class="sk-name">MySQL</div><div class="sk-level">Relational DB</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🔷</div><div><div class="sk-name">TypeScript</div><div class="sk-level">Type Safety</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">📦</div><div><div class="sk-name">Git & GitHub</div><div class="sk-level">Version Control</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">☁️</div><div><div class="sk-name">Cloud Deploy</div><div class="sk-level">AWS / Vercel</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🔐</div><div><div class="sk-name">Auth & Security</div><div class="sk-level">JWT / OAuth</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">📱</div><div><div class="sk-name">Responsive Design</div><div class="sk-level">Mobile-First</div></div></div>
+      </div>
+    </div>
+
+    <div class="skills-panel" id="panel-dmarketing">
+      <div style="max-width:800px;margin:0 auto 36px;text-align:center;color:var(--muted);font-size:0.92rem;line-height:1.8;">Learn the strategies used by top brands to dominate digital platforms. Our digital marketing course covers every aspect from SEO to paid ads, social content to analytics — with hands-on projects and live campaign practice.</div>
+      <div class="skills-cards">
+        <div class="skill-chip"><div class="sk-icon">🔍</div><div><div class="sk-name">SEO</div><div class="sk-level">Search Optimization</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">📢</div><div><div class="sk-name">Google Ads</div><div class="sk-level">PPC Campaigns</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">📲</div><div><div class="sk-name">Social Media Mktg</div><div class="sk-level">Instagram / FB / X</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">✉️</div><div><div class="sk-name">Email Marketing</div><div class="sk-level">Campaigns & Funnels</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🎯</div><div><div class="sk-name">Meta Ads</div><div class="sk-level">Paid Social</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">📝</div><div><div class="sk-name">Content Marketing</div><div class="sk-level">Blog & Copywriting</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">📊</div><div><div class="sk-name">Analytics</div><div class="sk-level">GA4 & Data Studio</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🎬</div><div><div class="sk-name">Video Marketing</div><div class="sk-level">YouTube Strategy</div></div></div>
+      </div>
+    </div>
+
+    <div class="skills-panel" id="panel-videosk">
+      <div style="max-width:800px;margin:0 auto 36px;text-align:center;color:var(--muted);font-size:0.92rem;line-height:1.8;">Master the art of visual storytelling. Our video editing program teaches you industry-standard software, professional techniques, and creative principles to produce stunning content for any platform.</div>
+      <div class="skills-cards">
+        <div class="skill-chip"><div class="sk-icon">🎞️</div><div><div class="sk-name">Adobe Premiere Pro</div><div class="sk-level">Pro Editing</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">✨</div><div><div class="sk-name">After Effects</div><div class="sk-level">Motion Graphics</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🎨</div><div><div class="sk-name">DaVinci Resolve</div><div class="sk-level">Color Grading</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">📱</div><div><div class="sk-name">CapCut</div><div class="sk-level">Mobile Editing</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🔊</div><div><div class="sk-name">Audio Design</div><div class="sk-level">Music & SFX</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">📸</div><div><div class="sk-name">Thumbnail Design</div><div class="sk-level">Photoshop</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🎬</div><div><div class="sk-name">Short Form Content</div><div class="sk-level">Reels & Shorts</div></div></div>
+        <div class="skill-chip"><div class="sk-icon">🏢</div><div><div class="sk-name">Corporate Videos</div><div class="sk-level">Professional Grade</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-header reveal">
+    <div class="section-tag">✦ How We Work</div>
+    <h2 class="section-title">Our <span>Process</span></h2>
+    <p class="section-desc">A clear, collaborative workflow that delivers exceptional results — every single time.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <div class="step-title">Discovery & Consultation</div>
+        <div class="step-desc">We begin with a deep-dive consultation to understand your goals, audience, and vision. Whether you're a student looking for tutoring, a business needing a website, or an entrepreneur wanting a brand identity — we listen first and ask the right questions to map the perfect path forward.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <div class="step-title">Strategy & Planning</div>
+        <div class="step-desc">Based on your requirements, we craft a tailored strategy with a clear timeline, milestones, and deliverables. Every project or learning journey is planned meticulously so you always know what to expect and when.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <div class="step-title">Execution & Creation</div>
+        <div class="step-desc">Our experts get to work. Developers code, editors craft, tutors teach, marketers strategize. We execute with precision and creativity, keeping you updated throughout. Collaboration is at the heart of everything we build.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <div class="step-title">Review & Refinement</div>
+        <div class="step-desc">We present our work and gather your feedback. Through iterative reviews and fine-tuning, we ensure everything exceeds your expectations. For tutoring, this means regular assessments and progress reports to keep students on track.</div>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <div class="step-title">Delivery & Ongoing Support</div>
+        <div class="step-desc">We deliver the final product and provide continued support. Whether it's website maintenance, ongoing social media management, or continued tutoring — Aura is your long-term partner for growth.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-tag">✦ Testimonials</div>
+    <h2 class="section-title">What Our <span>Clients Say</span></h2>
+  </div>
+
+  <div class="testimonials-track">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Aura transformed our entire online presence. The website they built for us is stunning, fast, and has significantly boosted our customer inquiries. Highly professional team!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av1">R</div>
+        <div>
+          <div class="testi-name">Ramesh Kumar</div>
+          <div class="testi-role">Business Owner, Chennai</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"My daughter's grades improved dramatically after just two months of tutoring with Aura. The teacher explains every concept so clearly. Best decision we made this year!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av2">P</div>
+        <div>
+          <div class="testi-name">Priya Anand</div>
+          <div class="testi-role">Parent, Class 10 Student</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The Python course was exactly what I needed to switch careers. Practical, well-paced, and the instructor's support was incredible. I landed a job 3 months after completing it!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar av3">K</div>
+        <div>
+          <div class="testi-name">Karthik Selvam</div>
+          <div class="testi-role">Software Developer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="section-tag">✦ Get In Touch</div>
+      <div class="big-cta">
+        <span class="cta-white">START YOUR</span>
+        <span class="cta-grad">JOURNEY</span>
+        <span class="cta-white">TODAY.</span>
+      </div>
+      <p>Whether you need a stunning website, expert tutoring, skill development training, or creative digital services — we're ready. Reach out and let's create something extraordinary together.</p>
+
+      <div class="contact-info-items">
+        <a href="tel:+919551559086" class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">Call / WhatsApp</div>
+            <div class="ci-value">+91 95515 59086</div>
+          </div>
+        </a>
+        <a href="mailto:dr9551559086@gmail.com" class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div>
+            <div class="ci-label">Email Us</div>
+            <div class="ci-value">dr9551559086@gmail.com</div>
+          </div>
+        </a>
+        <div class="contact-item" style="cursor:default;">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Based In</div>
+            <div class="ci-value">Chennai, Tamil Nadu, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right reveal">
+      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;margin-bottom:24px;letter-spacing:-0.02em;">Send Us a Message</div>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Service Interested In</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Web Development</option>
+            <option>App Development</option>
+            <option>Video Editing</option>
+            <option>Digital Marketing</option>
+            <option>Photo Shoot</option>
+            <option>Online Tutoring (School)</option>
+            <option>Programming Course</option>
+            <option>Full Stack Development</option>
+            <option>Digital Marketing Course</option>
+            <option>Video Editing Course</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message</label>
+          <textarea placeholder="Tell us about your project or what you're looking to learn..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">✦ Send Message</button>
+        <div class="success-msg" id="successMsg">🎉 Message sent! We'll get back to you within 24 hours.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AURA.</div>
+  <div class="footer-copy">© 2025 Aura Digital. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#tutoring">Tutoring</a>
+    <a href="#skills-dev">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx+'px';
+    ring.style.top = ry+'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal, .process-step');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // ACCORDION
+  function toggleAcc(header) {
+    const card = header.closest('.tutor-accordion');
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.tutor-accordion').forEach(a => a.classList.remove('open'));
+    if (!isOpen) card.classList.add('open');
+  }
+
+  // TABS
+  function switchTab(id, btn) {
+    document.querySelectorAll('.skills-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.skills-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-'+id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // FORM
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('.form-submit');
+    btn.textContent = '⏳ Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }, 1200);
+  });
+
+  // MOBILE MENU
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.cssText = 'display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(7,7,15,0.98);padding:24px;border-bottom:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(20px);gap:20px;';
+    }
+  }
+
+  // NAVBAR SCROLL EFFECT
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 60 ? 'rgba(7,7,15,0.95)' : 'rgba(7,7,15,0.7)';
+  });
+</script>
+</body>
+</html>
